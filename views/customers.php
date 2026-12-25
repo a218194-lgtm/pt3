@@ -207,6 +207,35 @@ $customers = $customers ?? [];
     </div>
 </div>
 
+<?php if (!empty($flash)): ?>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="customerToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <?= htmlspecialchars($flash['message']) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('customerToast');
+
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+
+        toast.show();
+    }
+});
+</script>
+
 <?php
 $content = ob_get_clean();
 require_once 'layout.php';
