@@ -1,5 +1,5 @@
 RewriteEngine On
-RewriteBase /users/a218194/pt2/
+RewriteBase /pt3/
  
 # If the request is not pointing to a real file or folder
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -50,6 +50,9 @@ $customers = $customers ?? [];
                            value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_num']) : '' ?>"
                            <?= isset($acustomer) ? 'readonly' : '' ?>
                            required>
+                        <div class="invalid-feedback">
+                 Please enter the Product ID.
+            </div>
                 </div>
 
                 <div class="col-md-4">
@@ -64,6 +67,9 @@ $customers = $customers ?? [];
                            placeholder="Enter Customer Name"
                            value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_name']) : '' ?>"
                            required>
+                    <div class="invalid-feedback">
+                Please enter the customer name.
+            </div>
                 </div>
 
                 <div class="col-md-4">
@@ -76,6 +82,9 @@ $customers = $customers ?? [];
                     <option value="Male" <?= (isset($acustomer) && $acustomer['fld_customer_gender'] == 'Male') ? 'selected' : '' ?>>Male</option>
                     <option value="Female" <?= (isset($acustomer) && $acustomer['fld_customer_gender'] == 'Female') ? 'selected' : '' ?>>Female</option>
                 </select>
+                <div class="invalid-feedback">
+                Please select a gender.
+            </div>
                 </div>
 
                 <div class="col-md-6">
@@ -90,6 +99,9 @@ $customers = $customers ?? [];
                            placeholder="Enter Phone Number"
                            value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_phone']) : '' ?>"
                            required>
+                        <div class="invalid-feedback">
+                Please enter the phone number.
+            </div>
                 </div>
 
                 <div class="col-md-6">
@@ -104,6 +116,9 @@ $customers = $customers ?? [];
                            placeholder="Select Register Date"
                            value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_register_date'] ?? '') : '' ?>"
                            required>
+                        <div class="invalid-feedback">
+                Please select the register date.
+            </div>
                 </div>
 
             </div>

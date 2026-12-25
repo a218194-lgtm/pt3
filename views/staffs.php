@@ -51,6 +51,9 @@ $staffs = $staffs ?? [];
                            value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_num']) : '' ?>"
                            <?= isset($astaff) ? 'readonly' : '' ?>
                            required>
+                        <div class="invalid-feedback">
+                Please enter the Staff ID.
+            </div>
                 </div>
                 <div class="col-md-6">
                     <label for="staff_name" class="form-label">
@@ -64,7 +67,10 @@ $staffs = $staffs ?? [];
                            placeholder="Enter Staff Name"
                            value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_name']) : '' ?>"
                            required>
-                </div>
+                        <div class="invalid-feedback">
+                Please enter the the staff name.
+            </div>
+            </div>
 
                 <div class="col-md-6">
                     <label for="staff_phone" class="form-label">
@@ -78,6 +84,9 @@ $staffs = $staffs ?? [];
                            placeholder="Enter Phone Number"
                            value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_phone']) : '' ?>"
                            required>
+                        <div class="invalid-feedback">
+                Please enter the phone number.
+            </div>
                 </div>
 
                 <div class="col-md-6">
@@ -92,6 +101,9 @@ $staffs = $staffs ?? [];
                            placeholder="Enter Email Address"
                            value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_email']) : '' ?>"
                            required>
+                        <div class="invalid-feedback">
+                Please enter a valid email address.
+            </div>
                 </div>
 
             </div>

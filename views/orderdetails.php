@@ -75,6 +75,9 @@ $details = $details ?? [];
                         <?php endforeach; ?>
 
                     </select>
+                <div class="invalid-feedback">
+                Please select a product.
+            </div>
                 </div>
 
                 <div class="col-md-4">
@@ -90,7 +93,11 @@ $details = $details ?? [];
                         min="1"
                         value="<?= htmlspecialchars($adetail['fld_order_detail_quantity'] ?? '1') ?>"
                         required>
+                    <div class="invalid-feedback">
+                Please enter a quantity of at least 1.
+            </div>
                 </div>
+
 
             </div>
 
