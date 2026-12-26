@@ -4,6 +4,42 @@ $orderDate = $aorder['fld_order_date'] ?? date('Y-m-d');
 ob_start();
 ?>
 
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css">
+
+<style>
+.dt-buttons {
+    display: block !important;
+    width: 100% !important;
+    text-align: right !important;
+    margin-bottom: 12px !important;
+}
+
+.dt-buttons .btn {
+    margin-left: 5px;
+}
+
+.dataTables_filter {
+    display: block !important;
+    width: 100% !important;
+    float: none !important;
+    text-align: right !important;
+    margin-bottom: 15px !important;
+}
+
+.dataTables_filter label {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center;
+    gap: 10px;
+}
+
+.dataTables_filter input {
+    margin-left: 0 !important;
+}
+</style>
+
 <div class="card shadow border-0 border-start border-5 border-primary mb-4">
     <div class="card-body">
         <h2 class="mb-1">Orders</h2>
@@ -38,39 +74,54 @@ ob_start();
                         Order Date
                         <span class="text-danger" aria-hidden="true">*</span>
                     </label>
+
                     <input name="order_date" id="order_date" type="date" class="form-control" value="<?= htmlspecialchars($orderDate) ?>" required>
+
                     <div class="invalid-feedback">
-                Please select the order date.
+                        Please select the order date.
+                    </div>
                 </div>
-            </div>
 
                 <div class="col-md-4">
                     <label for="staff_num" class="form-label">
                         Staff
                         <span class="text-danger" aria-hidden="true">*</span>
                     </label>
+
                     <select name="staff_num" id="staff_num" class="form-control" required>
-                    <option value="">Select Staff</option>
-                    <?php foreach ($staffs ?? [] as $staff): ?>
-                            <option value="<?= htmlspecialchars($staff['fld_staff_num']) ?>" <?= (($aorder['fld_staff_num'] ?? '') == $staff['fld_staff_num']) ? 'selected' : '' ?>><?= htmlspecialchars($staff['fld_staff_num'] . ' - ' . $staff['fld_staff_name']) ?></option>
+                        <option value="">Select Staff</option>
+
+                        <?php foreach ($staffs ?? [] as $staff): ?>
+                            <option value="<?= htmlspecialchars($staff['fld_staff_num']) ?>" <?= (($aorder['fld_staff_num'] ?? '') == $staff['fld_staff_num']) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($staff['fld_staff_num'] . ' - ' . $staff['fld_staff_name']) ?>
+                            </option>
                         <?php endforeach; ?>
-                </select>
-            <div class="invalid-feedback">
-                Please select a staff.
-            </div>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Please select a staff.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
-                    <label for="customer_num" class="form-label">Customer <span class="text-danger" aria-hidden="true">*</span></label>
+                    <label for="customer_num" class="form-label">
+                        Customer
+                        <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+
                     <select name="customer_num" id="customer_num" class="form-select" required>
                         <option value="">Select Customer</option>
+
                         <?php foreach ($customers ?? [] as $customer): ?>
-                            <option value="<?= htmlspecialchars($customer['fld_customer_num']) ?>" <?= (($aorder['fld_customer_num'] ?? '') == $customer['fld_customer_num']) ? 'selected' : '' ?>><?= htmlspecialchars($customer['fld_customer_num'] . ' - ' . $customer['fld_customer_name']) ?></option>
+                            <option value="<?= htmlspecialchars($customer['fld_customer_num']) ?>" <?= (($aorder['fld_customer_num'] ?? '') == $customer['fld_customer_num']) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($customer['fld_customer_num'] . ' - ' . $customer['fld_customer_name']) ?>
+                            </option>
                         <?php endforeach; ?>
-                </select>
-            <div class="invalid-feedback">
-                Please select a customer.
-            </div>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Please select a customer.
+                    </div>
                 </div>
 
             </div>
@@ -85,15 +136,15 @@ ob_start();
                 <button type="reset" class="btn btn-secondary">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
                 </button>
+
                 <?php if (isset($aorder)): ?>
-                <input type="hidden" name="order_num" value="<?= htmlspecialchars($aorder['fld_order_num'] ?? '') ?>">
-            <?php endif; ?>
-           </div>
+                    <input type="hidden" name="order_num" value="<?= htmlspecialchars($aorder['fld_order_num'] ?? '') ?>">
+                <?php endif; ?>
+            </div>
         </form>
-        
-    </div>
 
     </div>
+</div>
 
 <div class="card shadow-sm">
     <div class="card-body">
@@ -115,7 +166,7 @@ ob_start();
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+            <table id="ordersTable" class="table table-striped table-hover">
                 <thead class="table-dark">
                     <tr>
                         <th>Order Number</th>
@@ -127,25 +178,35 @@ ob_start();
                 </thead>
 
                 <tbody>
-     <?php if (!empty($orders)): ?>
+                    <?php if (!empty($orders)): ?>
                         <?php foreach ($orders as $order): ?>
                             <tr>
                                 <td><?= htmlspecialchars($order['fld_order_num']) ?></td>
                                 <td><?= htmlspecialchars($order['fld_order_date']) ?></td>
                                 <td><?= htmlspecialchars($order['fld_staff_name'] ?? $order['fld_staff_num']) ?></td>
                                 <td><?= htmlspecialchars($order['fld_customer_name'] ?? $order['fld_customer_num']) ?></td>
+
                                 <td>
-                                    <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-info text-white" title="Order details"><i class="bi bi-list"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-success" title="View invoice"><i class="bi bi-receipt"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/edit/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-warning" title="Edit order"><i class="bi bi-pencil"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/delete/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-danger" title="Delete order" onclick="return confirm('Are you sure to delete this order?');"><i class="bi bi-trash"></i></a>
+                                    <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-info text-white" title="Order details">
+                                        <i class="bi bi-list"></i>
+                                    </a>
+
+                                    <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-success" title="View invoice">
+                                        <i class="bi bi-receipt"></i>
+                                    </a>
+
+                                    <a href="<?= BASE_URL ?>ordercontroller/edit/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-warning" title="Edit order">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <a href="<?= BASE_URL ?>ordercontroller/delete/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-danger" title="Delete order" onclick="return confirm('Are you sure to delete this order?');">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr><td colspan="5" class="text-center">No orders found</td></tr>
                     <?php endif; ?>
-       </tbody>
+                </tbody>
             </table>
         </div>
 
@@ -160,14 +221,66 @@ ob_start();
                 <i class="bi bi-check-circle-fill me-2"></i>
                 <?= htmlspecialchars($flash['message']) ?>
             </div>
+
             <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
     </div>
 </div>
 <?php endif; ?>
 
+<!-- DataTables JavaScript -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+
 <script>
+$(document).ready(function () {
+
+    $('#ordersTable').DataTable({
+
+        pageLength: 10,
+        lengthMenu: [5, 10, 25, 50],
+        order: [[0, 'asc']],
+
+        dom:
+            "<'row'<'col-12'B>>" +
+            "<'row'<'col-12'f>>" +
+            "<'row'<'col-12'tr>>" +
+            "<'row mt-3'<'col-md-5'i><'col-md-7'p>>",
+
+        buttons: [{
+            extend: 'excelHtml5',
+            text: '<i class="bi bi-file-earmark-excel me-1"></i> Export Excel',
+            className: 'btn btn-success btn-sm',
+            title: 'Orders',
+            exportOptions: {
+                columns: [0, 1, 2, 3]
+            }
+        }],
+
+        columnDefs: [{
+            targets: 4,
+            orderable: false,
+            searchable: false
+        }],
+
+        language: {
+            search: 'Search:',
+            emptyTable: 'No orders found',
+            zeroRecords: 'No matching orders found'
+        }
+
+    });
+
+});
+
+// Toast notification
 document.addEventListener('DOMContentLoaded', function () {
+
     const toastEl = document.getElementById('orderToast');
 
     if (toastEl) {
@@ -178,9 +291,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         toast.show();
     }
+
 });
 </script>
-
 
 <?php
 $content = ob_get_clean();
