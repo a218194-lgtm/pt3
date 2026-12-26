@@ -14,6 +14,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body class="bg-light">
@@ -63,6 +66,13 @@ if (session_status() === PHP_SESSION_NONE) {
                                class="form-control"
                                placeholder="Enter password"
                                required>
+                    </div>
+                </div>
+
+                <!-- Cloudflare Turnstile CAPTCHA -->
+                <div class="mb-3">
+                    <div class="cf-turnstile"
+                         data-sitekey="0x4AAAAAAHCGAx5nPRNYJYjU">
                     </div>
                 </div>
 
