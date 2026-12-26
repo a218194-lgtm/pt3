@@ -15,7 +15,11 @@ class LoginController extends Controller {
     // Display login page
     public function index() {
         if (isset($_SESSION['staff'])) {
-            header("Location: " . BASE_URL);
+            if ($_SESSION['staff']['staff_role'] === 'Admin') {
+                header("Location: " . BASE_URL);
+            } else {
+                header("Location: " . BASE_URL . "productcontroller/index");
+            }
             exit;
         }
 
@@ -24,6 +28,7 @@ class LoginController extends Controller {
 
     // Process login
     public function authenticate() {
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header("Location: " . BASE_URL . "logincontroller/index");
             exit;
@@ -51,7 +56,13 @@ class LoginController extends Controller {
                 'staff_role' => $staff['fld_staff_role']
             ];
 
-            header("Location: " . BASE_URL);
+            // Redirect based on staff role
+            if ($staff['fld_staff_role'] === 'Admin') {
+                header("Location: " . BASE_URL);
+            } else {
+                header("Location: " . BASE_URL . "productcontroller/index");
+            }
+
             exit;
         }
 

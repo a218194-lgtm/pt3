@@ -7,45 +7,60 @@
       </div>
     </a>
       
-          <ul class="mynav nav nav-pills flex-column">
-            <li class="nav-item mb-3 mt-2">
-              <a href="<?= BASE_URL ?>" class="text-decoration-none text-white">
+        
+<ul class="mynav nav nav-pills flex-column">
+
+    <?php if ($_SESSION['staff']['staff_role'] === 'Admin'): ?>
+
+        <li class="nav-item mb-3 mt-2">
+            <a href="<?= BASE_URL ?>" class="text-decoration-none text-white">
                 <i class="bi bi-house-fill me-2"></i>
                 Home
-              </a>
-            </li>
-            <li class="nav-item mb-3">
-              <a href="<?= BASE_URL ?>" class="text-decoration-none text-white">
+            </a>
+        </li>
+
+        <li class="nav-item mb-3">
+            <a href="<?= BASE_URL ?>" class="text-decoration-none text-white">
                 <i class="bi bi-bar-chart-line-fill me-2"></i>
                 Dashboard
-              </a>
-            </li>
-             <li class="nav-item mb-3">
-              <a href="<?= BASE_URL ?>productcontroller/index" class="text-decoration-none text-white">
-                <i class="bi bi-box-seam-fill me-2"></i>
-                Products
-              </a>
-            </li>
-            <li class="nav-item mb-3">
-              <a href="<?= BASE_URL ?>customercontroller/index" class="text-decoration-none text-white">
+            </a>
+        </li>
+
+    <?php endif; ?>
+
+    <li class="nav-item mb-3">
+        <a href="<?= BASE_URL ?>productcontroller/index" class="text-decoration-none text-white">
+            <i class="bi bi-box-seam-fill me-2"></i>
+            Products
+        </a>
+    </li>
+
+    <?php if ($_SESSION['staff']['staff_role'] === 'Admin'): ?>
+
+        <li class="nav-item mb-3">
+            <a href="<?= BASE_URL ?>customercontroller/index" class="text-decoration-none text-white">
                 <i class="bi bi-people-fill me-2"></i>
                 Customers
-              </a>
-            </li>
-            <li class="nav-item mb-3">
-              <a href="<?= BASE_URL ?>staffcontroller/index" class="text-decoration-none text-white">
+            </a>
+        </li>
+
+        <li class="nav-item mb-3">
+            <a href="<?= BASE_URL ?>staffcontroller/index" class="text-decoration-none text-white">
                 <i class="bi bi-person-badge-fill me-2"></i>
                 Staffs
-              </a>
-            </li>
-            <li class="nav-item mb-3">
-              <a href="<?= BASE_URL ?>ordercontroller/index" class="text-decoration-none text-white">
-                <i class="bi bi-receipt me-2"></i>
-                Orders
-              </a>
-            </li>
-            <!-- Add more menus -->
-          </ul>
+            </a>
+        </li>
+
+    <?php endif; ?>
+
+    <li class="nav-item mb-3">
+        <a href="<?= BASE_URL ?>ordercontroller/index" class="text-decoration-none text-white">
+            <i class="bi bi-receipt me-2"></i>
+            Orders
+        </a>
+    </li>
+
+</ul>
           <hr>                 
            <div class="dropdown">
             <a href="#" class="text-decoration-none text-white dropdown-toggle d-inline-block align-middle" data-bs-toggle="dropdown">

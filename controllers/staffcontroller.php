@@ -5,13 +5,28 @@ class StaffController extends Controller {
     private $model;
 
     public function __construct() {
-        $this->model = $this->model("staffmodel");
 
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
     }
 
+    // Check Admin permission
+    if (
+        !isset($_SESSION['staff']) ||
+        $_SESSION['staff']['staff_role'] !== 'Admin'
+    ) {
+        http_response_code(403);
+
+        echo "<h1>403 - Access Denied</h1>";
+            echo "<p>You do not have permission to access Staff Management.</p>";
+            echo "<a href='" . BASE_URL . "'>Back to Home</a>";
+
+            exit;
+
+    }
+
+    $this->model = $this->model("staffmodel");
+}
     // Flash message
     private function flash($message, $context = 'success') {
         $_SESSION['flash'] = [

@@ -28,6 +28,17 @@ if (empty($url[0])) {
         exit;
     }
 
+    // Dashboard is only accessible to Admin
+    if ($_SESSION['staff']['staff_role'] !== 'Admin') {
+        http_response_code(403);
+
+        echo "<h1>403 - Access Denied</h1>";
+        echo "<p>You do not have permission to access the Dashboard.</p>";
+        echo "<a href='" . BASE_URL . "productcontroller/index'>Back to Products</a>";
+
+        exit;
+    }
+
     require_once 'views/home.php';
     exit;
 }
