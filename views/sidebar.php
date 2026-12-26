@@ -6,7 +6,6 @@
         <h5 class="">SilkGlow Beauty</h5>
       </div>
     </a>
-    <hr>
       
           <ul class="mynav nav nav-pills flex-column">
             <li class="nav-item mb-3 mt-2">
@@ -56,13 +55,24 @@
               </div>
                            
               <div class="d-inline-block align-middle ms-2 text-start">
-                <h6 class="mb-0 text-nowrap">Irdina Huda</h6>
-                <small class="text-white-50 text-nowrap d-block">a218194@siswa.ukm.edu.my</small>
+                <h6 class="mb-0 text-nowrap">
+    <?= htmlspecialchars($_SESSION['staff']['staff_name'] ?? 'Staff') ?>
+</h6>
+
+<small class="text-white-50 text-nowrap d-block">
+    <?= htmlspecialchars($_SESSION['staff']['staff_email'] ?? '') ?>
+</small>
               </div>
                          
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="">Logout</a></li>
+              <li>
+    <a class="dropdown-item"
+       href="<?= BASE_URL ?>logincontroller/logout">
+        <i class="bi bi-box-arrow-right me-2"></i>
+        Logout
+    </a>
+</li>
             </ul>
           </div>
  
