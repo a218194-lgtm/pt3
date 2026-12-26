@@ -1,5 +1,13 @@
+
 <?php
 ob_start();
+
+function formatGeminiAnalysis($text) {
+    $text = $text ?? 'No analysis available.';
+
+    // Convert Markdown to HTML safely using Marked.js
+    return $text;
+}
 ?>
 
 <div class="card border-0 shadow-sm mb-4"
@@ -49,112 +57,228 @@ ob_start();
 
 <div class="row g-4 mb-4">
 
-    <div class="col-md-6 col-xl-3">
+    <?php
+    $modules = [
+        [
+            'title' => 'Products',
+            'description' => 'Manage product information, prices and brands.',
+            'icon' => 'bi-box-seam',
+            'color' => '#c2185b',
+            'background' => '#fce4ec',
+            'link' => 'productcontroller/index',
+            'button' => 'Manage Products'
+        ],
+        [
+            'title' => 'Customers',
+            'description' => 'View and manage customer information.',
+            'icon' => 'bi-people',
+            'color' => '#7b1fa2',
+            'background' => '#f3e5f5',
+            'link' => 'customercontroller/index',
+            'button' => 'Manage Customers'
+        ],
+        [
+            'title' => 'Staffs',
+            'description' => 'Manage staff details and contact information.',
+            'icon' => 'bi-person-badge',
+            'color' => '#1565c0',
+            'background' => '#e3f2fd',
+            'link' => 'staffcontroller/index',
+            'button' => 'Manage Staffs'
+        ],
+        [
+            'title' => 'Orders',
+            'description' => 'View customer orders and manage order records.',
+            'icon' => 'bi-receipt',
+            'color' => '#2e7d32',
+            'background' => '#e8f5e9',
+            'link' => 'ordercontroller/index',
+            'button' => 'Manage Orders'
+        ]
+    ];
+    ?>
+
+    <?php foreach ($modules as $module): ?>
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="rounded p-3"
+                             style="background-color: <?= $module['background'] ?>;">
+                            <i class="bi <?= $module['icon'] ?> fs-3"
+                               style="color: <?= $module['color'] ?>;"></i>
+                        </div>
+                        <i class="bi bi-arrow-up-right text-muted fs-5"></i>
+                    </div>
+
+                    <h5 class="fw-bold"><?= $module['title'] ?></h5>
+
+                    <p class="text-muted small">
+                        <?= $module['description'] ?>
+                    </p>
+
+                    <a href="<?= BASE_URL . $module['link'] ?>"
+                       class="text-decoration-none fw-semibold"
+                       style="color: <?= $module['color'] ?>;">
+                        <?= $module['button'] ?> <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+
+</div>
+
+<!-- AI BUSINESS ANALYSIS -->
+
+<div class="mb-4">
+    <h4 class="fw-bold">
+        <i class="bi bi-robot me-2" style="color: #c2185b;"></i>
+        AI Business Analysis
+    </h4>
+    <p class="text-muted">
+        Business insights generated using Google Gemini AI
+        based on actual database records.
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <!-- MONTHLY SALES TREND -->
+    <div class="col-lg-6">
         <div class="card shadow-sm border-0 h-100">
             <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="rounded p-3"
+
+                <div class="d-flex align-items-center mb-4">
+                    <div class="rounded-3 p-3 me-3"
                          style="background-color: #fce4ec;">
-                        <i class="bi bi-box-seam fs-3"
+                        <i class="bi bi-graph-up-arrow fs-3"
                            style="color: #c2185b;"></i>
                     </div>
-                    <i class="bi bi-arrow-up-right text-muted fs-5"></i>
+
+                    <div>
+                        <h5 class="fw-bold mb-1">Monthly Sales Trend</h5>
+                        <small class="text-muted">Sales Performance Analysis</small>
+                    </div>
                 </div>
 
-                <h5 class="fw-bold">Products</h5>
-                <p class="text-muted small">
-                    Manage product information, prices and brands.
-                </p>
+                <?php if (!empty($monthlySales)): ?>
 
-                <a href="<?= BASE_URL ?>productcontroller/index"
-                   class="text-decoration-none fw-semibold"
-                   style="color: #c2185b;">
-                    Manage Products <i class="bi bi-arrow-right"></i>
-                </a>
+                    <h6 class="fw-bold mb-3">Monthly Sales Records</h6>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-sm table-hover align-middle">
+                            <thead style="background-color: #fff0f5;">
+                                <tr>
+                                    <th>Month</th>
+                                    <th class="text-end">Total Sales (RM)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($monthlySales as $sale): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($sale['sales_month']) ?></td>
+                                        <td class="text-end fw-semibold">
+                                            RM <?= number_format((float)$sale['total_sales'], 2) ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="ai-insight-heading mb-3">
+                        <i class="bi bi-stars me-2"></i>
+                        Gemini AI Insights
+                    </div>
+
+                    <div class="ai-insight-box sales-insight">
+                        <div class="ai-markdown"
+                             data-markdown="<?= htmlspecialchars($salesAnalysis ?? 'No analysis available.', ENT_QUOTES, 'UTF-8') ?>">
+                        </div>
+                    </div>
+
+                <?php else: ?>
+
+                    <div class="alert alert-info">
+                        No sales data available for analysis.
+                    </div>
+
+                <?php endif; ?>
+
             </div>
         </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
+    <!-- BEST-SELLING PRODUCTS -->
+    <div class="col-lg-6">
         <div class="card shadow-sm border-0 h-100">
             <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="rounded p-3"
+
+                <div class="d-flex align-items-center mb-4">
+                    <div class="rounded-3 p-3 me-3"
                          style="background-color: #f3e5f5;">
-                        <i class="bi bi-people fs-3"
+                        <i class="bi bi-trophy fs-3"
                            style="color: #7b1fa2;"></i>
                     </div>
-                    <i class="bi bi-arrow-up-right text-muted fs-5"></i>
-                </div>
 
-                <h5 class="fw-bold">Customers</h5>
-                <p class="text-muted small">
-                    View and manage customer information.
-                </p>
-
-                <a href="<?= BASE_URL ?>customercontroller/index"
-                   class="text-decoration-none fw-semibold"
-                   style="color: #7b1fa2;">
-                    Manage Customers <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-xl-3">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="rounded p-3"
-                         style="background-color: #e3f2fd;">
-                        <i class="bi bi-person-badge fs-3"
-                           style="color: #1565c0;"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Best-Selling Products</h5>
+                        <small class="text-muted">Product Performance Analysis</small>
                     </div>
-                    <i class="bi bi-arrow-up-right text-muted fs-5"></i>
                 </div>
 
-                <h5 class="fw-bold">Staffs</h5>
-                <p class="text-muted small">
-                    Manage staff details and contact information.
-                </p>
+                <?php if (!empty($bestSellingProducts)): ?>
 
-                <a href="<?= BASE_URL ?>staffcontroller/index"
-                   class="text-decoration-none fw-semibold"
-                   style="color: #1565c0;">
-                    Manage Staffs <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-    </div>
+                    <h6 class="fw-bold mb-3">Product Sales Records</h6>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="rounded p-3"
-                         style="background-color: #e8f5e9;">
-                        <i class="bi bi-receipt fs-3"
-                           style="color: #2e7d32;"></i>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-sm table-hover align-middle">
+                            <thead style="background-color: #f7efff;">
+                                <tr>
+                                    <th>Product</th>
+                                    <th class="text-end">Quantity Sold</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($bestSellingProducts as $product): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($product['fld_product_name']) ?></td>
+                                        <td class="text-end fw-semibold">
+                                            <?= (int)$product['total_quantity'] ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
-                    <i class="bi bi-arrow-up-right text-muted fs-5"></i>
-                </div>
 
-                <h5 class="fw-bold">Orders</h5>
-                <p class="text-muted small">
-                    View customer orders and manage order records.
-                </p>
+                    <div class="ai-insight-heading mb-3">
+                        <i class="bi bi-stars me-2"></i>
+                        Gemini AI Insights
+                    </div>
 
-                <a href="<?= BASE_URL ?>ordercontroller/index"
-                   class="text-decoration-none fw-semibold"
-                   style="color: #2e7d32;">
-                    Manage Orders <i class="bi bi-arrow-right"></i>
-                </a>
+                    <div class="ai-insight-box product-insight">
+                        <div class="ai-markdown"
+                             data-markdown="<?= htmlspecialchars($productAnalysis ?? 'No analysis available.', ENT_QUOTES, 'UTF-8') ?>">
+                        </div>
+                    </div>
+
+                <?php else: ?>
+
+                    <div class="alert alert-info">
+                        No product sales data available for analysis.
+                    </div>
+
+                <?php endif; ?>
+
             </div>
         </div>
     </div>
 
+</div>
 
-    </div>
+<!-- END AI BUSINESS ANALYSIS -->
 
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body p-4">
@@ -174,6 +298,94 @@ ob_start();
         </div>
     </div>
 </div>
+
+<style>
+.ai-insight-heading {
+    color: #ad1457;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.ai-insight-box {
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #495057;
+}
+
+.sales-insight {
+    background: linear-gradient(135deg, #fff5f8, #fffafd);
+    border: 1px solid #f8d7e3;
+}
+
+.product-insight {
+    background: linear-gradient(135deg, #faf5ff, #fdfaff);
+    border: 1px solid #eadcf8;
+}
+
+.ai-markdown h1,
+.ai-markdown h2,
+.ai-markdown h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #880e4f;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.ai-markdown h1:first-child,
+.ai-markdown h2:first-child,
+.ai-markdown h3:first-child {
+    margin-top: 0;
+}
+
+.ai-markdown p {
+    margin-bottom: 12px;
+}
+
+.ai-markdown strong {
+    color: #880e4f;
+    font-weight: 700;
+}
+
+.ai-markdown ul,
+.ai-markdown ol {
+    padding-left: 22px;
+    margin-bottom: 15px;
+}
+
+.ai-markdown li {
+    margin-bottom: 7px;
+}
+
+.ai-markdown hr {
+    border-color: #e8cbd8;
+    opacity: 0.7;
+    margin: 18px 0;
+}
+</style>
+
+<!-- Markdown library -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('.ai-markdown').forEach(function (element) {
+
+        const markdown = element.getAttribute('data-markdown') || '';
+
+        if (typeof marked !== 'undefined') {
+            element.innerHTML = marked.parse(markdown);
+        } else {
+            element.textContent = markdown;
+        }
+
+    });
+
+});
+</script>
 
 <?php
 $content = ob_get_clean();

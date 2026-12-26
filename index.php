@@ -39,8 +39,11 @@ if (empty($url[0])) {
         exit;
     }
 
-    require_once 'views/home.php';
-    exit;
+    require_once 'controllers/dashboardcontroller.php';
+
+$controller = new DashboardController();
+$controller->index();
+exit;
 }
 
 // Allow login controller without authentication
